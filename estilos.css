@@ -1,0 +1,163 @@
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #ffe6e6, #fff0f5);
+    color: #333;
+    display: grid;
+    grid-template-rows: 60vh auto 1fr auto;
+    grid-template-areas:
+        "banner"
+        "header"
+        "contenido"
+        "footer";
+}
+
+/* Header */
+header {
+    grid-area: header;
+    text-align: center;
+    padding: 40px 20px;
+    font-family: "Vast Shadow", serif;
+}
+
+.titulo-animado {
+    animation: zoomColor 4s infinite ease-in-out;
+}
+
+@keyframes zoomColor {
+    0% { transform: scale(1); color: #d32f2f; }
+    25% { color: #ff7f7f; }
+    50% { transform: scale(1.2); color: #ff5050; }
+    75% { color: #ff7f7f; }
+    100% { transform: scale(1); color: #d32f2f; }
+}
+
+/* Banner */
+.banner {
+    grid-area: banner;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.banner img {
+    width: 100%;
+    height: 60vh;
+    object-fit: cover;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    padding: 20px;
+}
+
+.banner img.active {
+    opacity: 1;
+}
+
+/* Columnas */
+.contenido {
+    grid-area: contenido;
+    padding: 50px 20px;
+}
+
+.columnas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.columna {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.columna:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.columna h2 {
+    color: #d32f2f;
+    margin-bottom: 15px;
+}
+
+.columna p {
+    margin-bottom: 10px;
+}
+
+/* Formulario */
+.columna form {
+    display: flex;
+    flex-direction: column;
+}
+
+.columna input, .columna button {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.columna button {
+    background-color: #d32f2f;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.columna button:hover {
+    background-color: #b71c1c;
+}
+
+/* Imágenes */
+.Plato4, .bebida, .logo {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.logo {
+    border-radius: 50%;
+}
+
+/* Footer */
+footer {
+    grid-area: footer;
+    background: #333;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer a {
+    color: #fff;
+    margin: 0 10px;
+    text-decoration: none;
+    transition: transform 0.3s;
+}
+
+footer a:hover {
+    transform: scale(1.2);
+}
+
+.final {
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    margin-top: 20px;
+}
