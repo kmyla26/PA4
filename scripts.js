@@ -1,5 +1,4 @@
 $(document).ready(function() {
-    // Slider
     let current = 0;
     const images = $('.banner img');
 
@@ -11,7 +10,6 @@ $(document).ready(function() {
 
     setInterval(nextImage, 4000);
 
-    // Formulario
     const form = $('#form-reserva');
     const mensaje = $('#mensaje-reserva');
     const logo = $('.logo');
@@ -21,17 +19,15 @@ $(document).ready(function() {
     form.on('submit', function (e) {
         e.preventDefault();
 
-        // Ocultar elementos
         form.hide();
         logo.hide();
         tituloReserva.hide();
 
-        // Mostrar nuevo título
         tituloGracias.fadeIn(800);
 
-        // Mostrar mensaje de agradecimiento con efecto fade
         mensaje.hide().text(
             "Gracias por hacer su reserva, con OSAKA disfrutará una gran experiencia."
         ).fadeIn(800);
     });
 });
+
